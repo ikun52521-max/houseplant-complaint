@@ -12,6 +12,8 @@ def validate(text: str) -> str:
     assert isinstance(text, str) and text.strip(), "line must be non-empty"
     assert "\n" not in text and "\r" not in text, "line must be a single line"
     assert 1 <= len(text) <= 160, f"line must be 1-160 chars, got {len(text)}"
+    assert text == text.strip(), "no leading/trailing whitespace"
+    assert "  " not in text, "no double spaces in a text message"
     return text
 
 
